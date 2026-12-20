@@ -1,4 +1,5 @@
 #include <catch2/catch_test_macros.hpp>
+#include <unordered_map>
 
 #include "event_dispatcher.h"
 
@@ -65,7 +66,7 @@ TEST_CASE("EventDispatcher can dispatch handler", "[EventDispatcher]")
         EventDispatcher e;
         e.AddEventListener("test", MyListener);
         e.DispatchEvent((Event){
-            "test", "Hello"});
+            "test", {{"message", (void *)"Hello"}}});
         REQUIRE(a == 1);
         REQUIRE(b == 0);
     }
@@ -84,11 +85,11 @@ TEST_CASE("EventDispatcher can dispatch multiple handlers", "[EventDispatcher]")
         e.AddEventListener("test", MyListener);
         e.AddEventListener("test", MyListener2);
         e.DispatchEvent((Event){
-            "test", "Hello"});
+            "test", {{"message", (void *)"Hello"}}});
         REQUIRE(a == 1);
         REQUIRE(b == 1);
         e.DispatchEvent((Event){
-            "test", "Hello"});
+            "test", {{"message", (void *)"Hello"}}});
         REQUIRE(a == 2);
         REQUIRE(b == 2);
     }
@@ -107,11 +108,11 @@ TEST_CASE("EventDispatcher can dispatch multiple handlers to multiple event type
         e.AddEventListener("test", MyListener);
         e.AddEventListener("test2", MyListener2);
         e.DispatchEvent((Event){
-            "test", "Hello"});
+            "test", {{"message", (void *)"Hello"}}});
         REQUIRE(a == 1);
         REQUIRE(b == 0);
         e.DispatchEvent((Event){
-            "test2", "Hello"});
+            "test2", {{"message", (void *)"Hello"}}});
         REQUIRE(a == 1);
         REQUIRE(b == 1);
     }

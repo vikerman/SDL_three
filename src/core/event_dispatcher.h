@@ -31,7 +31,7 @@ namespace THREE
     typedef struct
     {
         std::string type;
-        std::string message;
+        std::unordered_map<std::string, void *> properties;
     } Event;
 
     typedef void (*EventListener)(const Event &);
